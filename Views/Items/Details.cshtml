@@ -1,0 +1,15 @@
+
+@model WALID_DEVBOX.Models.Item
+
+<h2>Item Details</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h5>@Model.Name</h5>
+        <p>@Model.Description</p>
+        <p><strong>Category:</strong> @Model.Category?.Name</p>
+
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </div>
+</div>

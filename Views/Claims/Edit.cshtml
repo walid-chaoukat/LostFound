@@ -1,0 +1,60 @@
+@model WALID_DEVBOX.Models.Claim
+
+<h2>Edit Claim</h2>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="ClaimantName" class="form-label">Claimant Name</label>
+        <input asp-for="ClaimantName" class="form-control" />
+        <span asp-validation-for="ClaimantName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ClaimantEmail" class="form-label">Email</label>
+        <input asp-for="ClaimantEmail" class="form-control" />
+        <span asp-validation-for="ClaimantEmail" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ClaimantPhone" class="form-label">Phone</label>
+        <input asp-for="ClaimantPhone" class="form-control" />
+        <span asp-validation-for="ClaimantPhone" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ItemId" class="form-label">Item</label>
+        <select asp-for="ItemId" asp-items="ViewBag.ItemId" class="form-select"></select>
+        <span asp-validation-for="ItemId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" class="form-select">
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ClaimDate" class="form-label">Claim Date</label>
+        <input asp-for="ClaimDate" type="date" class="form-control" />
+        <span asp-validation-for="ClaimDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control"></textarea>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+</form>
